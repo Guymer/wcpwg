@@ -273,7 +273,7 @@ if __name__ == "__main__":
             ):
                 if poly.disjoint(fov):
                     continue
-                polys.append(poly.intersection(fov))
+                polys.append(shapely.geometry.polygon.orient(poly.intersection(fov)))
 
             # Plot Polygons ...
             ax.add_geometries(
@@ -304,7 +304,7 @@ if __name__ == "__main__":
             ):
                 if poly.disjoint(fov):
                     continue
-                polys.append(poly.intersection(fov))
+                polys.append(shapely.geometry.polygon.orient(poly.intersection(fov)))
 
             # Plot Polygons ...
             ax.add_geometries(

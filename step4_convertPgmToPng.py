@@ -62,7 +62,10 @@ def pgm2png(
     print(f"Converting \"{pgm}\" to \"{png}\" ...")
 
     # Open PGM and convert to NumPy array ...
-    with PIL.Image.open(pgm) as iObj:
+    with PIL.Image.open(
+        pgm,
+        mode = "r",
+    ) as iObj:
         img = numpy.array(iObj).reshape((iObj.height, iObj.width, 1))
 
     # Save NumPy array as a PNG ...

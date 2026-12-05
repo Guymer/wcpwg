@@ -71,7 +71,7 @@ def bin2png(
         255.0 * numpy.fromfile(
             fNameIn,
             dtype = numpy.float32,
-        ).reshape(nyScaledIn, nxScaledIn, 1)
+        ).reshape((nyScaledIn, nxScaledIn, 1))
     ).astype(numpy.uint8)
 
     # Save NumPy array as a PNG ...

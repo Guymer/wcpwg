@@ -66,7 +66,7 @@ def pgm2png(
         pgm,
         mode = "r",
     ) as iObj:
-        img = numpy.array(iObj).reshape(iObj.height, iObj.width, 1)
+        img = numpy.array(iObj).reshape((iObj.height, iObj.width, 1))
 
     # Save NumPy array as a PNG ...
     src = pyguymer3.image.makePng(

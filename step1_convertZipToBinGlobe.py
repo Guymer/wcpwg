@@ -69,7 +69,7 @@ if __name__ == "__main__":
                     tile = numpy.frombuffer(
                         fObj.read(bins[j + i * 4]),
                         dtype = numpy.int16,
-                    ).reshape(nrows, ncols)                                     # [m]
+                    ).reshape((nrows, ncols))                                   # [m]
 
                     # Fill map ...
                     elev[iy:iy + tile.shape[0], ix:ix + tile.shape[1]] = tile[:, :] # [m]

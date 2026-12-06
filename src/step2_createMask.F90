@@ -9,8 +9,8 @@ PROGRAM main
     !         * https://support.hdfgroup.org/documentation/hdf5/latest/group___f_h5_t.html
 
     ! Import standard modules ...
-    USE ISO_C_BINDING,      ONLY:   C_LOC
-    USE ISO_FORTRAN_ENV,    ONLY:   ERROR_UNIT,                                 &
+    USE, INTRINSIC :: ISO_C_BINDING,      ONLY:   C_LOC
+    USE, INTRINSIC :: ISO_FORTRAN_ENV,    ONLY:   ERROR_UNIT,                                 &
                                     INT8,                                       &
                                     INT16,                                      &
                                     INT32,                                      &
@@ -118,7 +118,7 @@ PROGRAM main
     )
     IF(errNum /= 0_INT32)THEN
         WRITE(                                                                  &
-             fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                    &
+             FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                    &
             unit = ERROR_UNIT                                                   &
         ) "H5OPEN_F() failed", errNum
         FLUSH(unit = ERROR_UNIT)
@@ -130,7 +130,7 @@ PROGRAM main
     ! Create output directory name ...
     WRITE(                                                                      &
         dName1,                                                                 &
-        fmt = '("../output/tileScale=", i2.2, "km")'                            &
+        FMT = '("../output/tileScale=", i2.2, "km")'                            &
     ) tileScale
 
     ! Ensure that the output directory exists ...
@@ -149,7 +149,7 @@ PROGRAM main
 
     ! Print progress ...
     WRITE(                                                                      &
-         fmt = '("Loading GLOBE dataset ...")',                                 &
+         FMT = '("Loading GLOBE dataset ...")',                                 &
         unit = OUTPUT_UNIT                                                      &
     )
     FLUSH(unit = OUTPUT_UNIT)
@@ -173,7 +173,7 @@ PROGRAM main
 
     ! Print progress ...
     WRITE(                                                                      &
-         fmt = '("Masking the world below 2,500 m ASL ...")',                   &
+         FMT = '("Masking the world below 2,500 m ASL ...")',                   &
         unit = OUTPUT_UNIT                                                      &
     )
     FLUSH(unit = OUTPUT_UNIT)
@@ -190,7 +190,7 @@ PROGRAM main
 
     ! Print progress ...
     WRITE(                                                                      &
-         fmt = '(" > ", f9.6, "% of the world is below 2,500 m ASL.")',         &
+         FMT = '(" > ", f9.6, "% of the world is below 2,500 m ASL.")',         &
         unit = OUTPUT_UNIT                                                      &
     ) 100.0e0_REAL64 * REAL(COUNT(mask1, kind = INT64), kind = REAL64) / REAL(nx * ny, kind = REAL64)
     FLUSH(unit = OUTPUT_UNIT)
@@ -212,7 +212,7 @@ PROGRAM main
         ! Create output directory name ...
         WRITE(                                                                  &
             dName2,                                                             &
-            fmt = '(a, "/scale=", i2.2, "km")'                                  &
+            FMT = '(a, "/scale=", i2.2, "km")'                                  &
         ) TRIM(dName1), shrinkScale
 
         ! Ensure that the output directory exists ...
@@ -237,7 +237,7 @@ PROGRAM main
         )
         IF(fExist)THEN
             WRITE(                                                              &
-                 fmt = '("Skipping saving """, a, """ (it already exists).")',  &
+                 FMT = '("Skipping saving """, a, """ (it already exists).")',  &
                 unit = OUTPUT_UNIT                                              &
             ) TRIM(fNameBIN)
             FLUSH(unit = OUTPUT_UNIT)
@@ -254,7 +254,7 @@ PROGRAM main
         ! Skip this shrink scale if the BIN output would be too big ...
         IF(mega > binSizeMax)THEN
             WRITE(                                                              &
-                 fmt = '("Skipping saving """, a, """ (it would be too big).")',&
+                 FMT = '("Skipping saving """, a, """ (it would be too big).")',&
                 unit = OUTPUT_UNIT                                              &
             ) TRIM(fNameBIN)
             FLUSH(unit = OUTPUT_UNIT)
@@ -265,7 +265,7 @@ PROGRAM main
 
         ! Print progress ...
         WRITE(                                                                  &
-             fmt = '("Saving """, a, """ ...")',                                &
+             FMT = '("Saving """, a, """ ...")',                                &
             unit = OUTPUT_UNIT                                                  &
         ) TRIM(fNameBIN)
         FLUSH(unit = OUTPUT_UNIT)
@@ -295,7 +295,7 @@ PROGRAM main
 
     ! Print progress ...
     WRITE(                                                                      &
-         fmt = '("Flooding the world to 2,500 m ASL ...")',                     &
+         FMT = '("Flooding the world to 2,500 m ASL ...")',                     &
         unit = OUTPUT_UNIT                                                      &
     )
     FLUSH(unit = OUTPUT_UNIT)
@@ -325,7 +325,7 @@ PROGRAM main
 
     ! Print progress ...
     WRITE(                                                                      &
-         fmt = '(" > ", f9.6, "% of the world is accessible to pregnant women.")',  &
+         FMT = '(" > ", f9.6, "% of the world is accessible to pregnant women.")',  &
         unit = OUTPUT_UNIT                                                      &
     ) 100.0e0_REAL64 * REAL(COUNT(mask2, kind = INT64), kind = REAL64) / REAL(nx * ny, kind = REAL64)
     FLUSH(unit = OUTPUT_UNIT)
@@ -350,7 +350,7 @@ PROGRAM main
         ! Create output directory name ...
         WRITE(                                                                  &
             dName2,                                                             &
-            fmt = '(a, "/scale=", i2.2, "km")'                                  &
+            FMT = '(a, "/scale=", i2.2, "km")'                                  &
         ) TRIM(dName1), shrinkScale
 
         ! Ensure that the output directory exists ...
@@ -375,7 +375,7 @@ PROGRAM main
         )
         IF(fExist)THEN
             WRITE(                                                              &
-                 fmt = '("Skipping saving """, a, """ (it already exists).")',  &
+                 FMT = '("Skipping saving """, a, """ (it already exists).")',  &
                 unit = OUTPUT_UNIT                                              &
             ) TRIM(fNameBIN)
             FLUSH(unit = OUTPUT_UNIT)
@@ -392,7 +392,7 @@ PROGRAM main
         ! Skip this shrink scale if the BIN output would be too big ...
         IF(mega > binSizeMax)THEN
             WRITE(                                                              &
-                 fmt = '("Skipping saving """, a, """ (it would be too big).")',&
+                 FMT = '("Skipping saving """, a, """ (it would be too big).")',&
                 unit = OUTPUT_UNIT                                              &
             ) TRIM(fNameBIN)
             FLUSH(unit = OUTPUT_UNIT)
@@ -403,7 +403,7 @@ PROGRAM main
 
         ! Print progress ...
         WRITE(                                                                  &
-             fmt = '("Saving """, a, """ ...")',                                &
+             FMT = '("Saving """, a, """ ...")',                                &
             unit = OUTPUT_UNIT                                                  &
         ) TRIM(fNameBIN)
         FLUSH(unit = OUTPUT_UNIT)
@@ -436,7 +436,7 @@ PROGRAM main
 
     ! Print progress ...
     WRITE(                                                                      &
-         fmt = '("Saving """, a, """ ...")',                                    &
+         FMT = '("Saving """, a, """ ...")',                                    &
         unit = OUTPUT_UNIT                                                      &
     ) TRIM(fNameCSV)
     FLUSH(unit = OUTPUT_UNIT)
@@ -459,7 +459,7 @@ PROGRAM main
 
     ! Write header ...
     WRITE(                                                                      &
-         fmt = '(a)',                                                           &
+         FMT = "(a)",                                                           &
         unit = fUnit                                                            &
     ) "iteration,number of pixels allowed [#]"
     FLUSH(unit = fUnit)
@@ -473,14 +473,14 @@ PROGRAM main
 
         ! Write progress ...
         WRITE(                                                                  &
-             fmt = '(i3, ",", i9)',                                             &
+             FMT = '(i3, ",", i9)',                                             &
             unit = fUnit                                                        &
         ) iIter, tot(iIter)
         FLUSH(unit = fUnit)
     END DO
 
     ! Close CSV ...
-    CLOSE(unit = fUnit)
+    CLOSE(UNIT = fUnit)
 
     ! Clean up ...
     DEALLOCATE(tot)
@@ -491,7 +491,7 @@ PROGRAM main
 
     ! Print progress ...
     WRITE(                                                                      &
-         fmt = '("Finding places inaccessible to pregnant women ...")',         &
+         FMT = '("Finding places inaccessible to pregnant women ...")',         &
         unit = OUTPUT_UNIT                                                      &
     )
     FLUSH(unit = OUTPUT_UNIT)
@@ -509,7 +509,7 @@ PROGRAM main
 
     ! Print progress ...
     WRITE(                                                                      &
-         fmt = '(" > ", f9.6, "% of the world is inaccessible to pregnant women.")',    &
+         FMT = '(" > ", f9.6, "% of the world is inaccessible to pregnant women.")',    &
         unit = OUTPUT_UNIT                                                      &
     ) 100.0e0_REAL64 * REAL(COUNT(mask3, kind = INT64), kind = REAL64) / REAL(nx * ny, kind = REAL64)
     FLUSH(unit = OUTPUT_UNIT)
@@ -535,7 +535,7 @@ PROGRAM main
         ! Create output directory name ...
         WRITE(                                                                  &
             dName2,                                                             &
-            fmt = '(a, "/scale=", i2.2, "km")'                                  &
+            FMT = '(a, "/scale=", i2.2, "km")'                                  &
         ) TRIM(dName1), shrinkScale
 
         ! Ensure that the output directory exists ...
@@ -560,7 +560,7 @@ PROGRAM main
         )
         IF(fExist)THEN
             WRITE(                                                              &
-                 fmt = '("Skipping saving """, a, """ (it already exists).")',  &
+                 FMT = '("Skipping saving """, a, """ (it already exists).")',  &
                 unit = OUTPUT_UNIT                                              &
             ) TRIM(fNameBIN)
             FLUSH(unit = OUTPUT_UNIT)
@@ -577,7 +577,7 @@ PROGRAM main
         ! Skip this shrink scale if the BIN output would be too big ...
         IF(mega > binSizeMax)THEN
             WRITE(                                                              &
-                 fmt = '("Skipping saving """, a, """ (it would be too big).")',&
+                 FMT = '("Skipping saving """, a, """ (it would be too big).")',&
                 unit = OUTPUT_UNIT                                              &
             ) TRIM(fNameBIN)
             FLUSH(unit = OUTPUT_UNIT)
@@ -588,7 +588,7 @@ PROGRAM main
 
         ! Print progress ...
         WRITE(                                                                  &
-             fmt = '("Saving """, a, """ ...")',                                &
+             FMT = '("Saving """, a, """ ...")',                                &
             unit = OUTPUT_UNIT                                                  &
         ) TRIM(fNameBIN)
         FLUSH(unit = OUTPUT_UNIT)
@@ -647,7 +647,7 @@ PROGRAM main
         ! Create output directory name ...
         WRITE(                                                                  &
             dName2,                                                             &
-            fmt = '(a, "/scale=", i2.2, "km")'                                  &
+            FMT = '(a, "/scale=", i2.2, "km")'                                  &
         ) TRIM(dName1), shrinkScale
 
         ! Ensure that the output directory exists ...
@@ -677,7 +677,7 @@ PROGRAM main
 
         ! Print progress ...
         WRITE(                                                                  &
-             fmt = '("Saving """, a, """ ...")',                                &
+             FMT = '("Saving """, a, """ ...")',                                &
             unit = OUTPUT_UNIT                                                  &
         ) TRIM(fNameHDF)
         FLUSH(unit = OUTPUT_UNIT)
@@ -754,7 +754,7 @@ PROGRAM main
         )
         IF(errNum /= 0_INT32)THEN
             WRITE(                                                              &
-                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
+                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
                 unit = ERROR_UNIT                                               &
             ) "H5FCREATE_F() failed", errNum
             FLUSH(unit = ERROR_UNIT)
@@ -803,7 +803,7 @@ PROGRAM main
                 ! Create HDF5 group ...
                 WRITE(                                                          &
                     groupName,                                                  &
-                    fmt = '("ring=", i6.6)'                                     &
+                    FMT = '("ring=", i6.6)'                                     &
                 ) iRing
                 CALL H5GCREATE_F(                                               &
                     grp_id = gUnit,                                             &
@@ -813,7 +813,7 @@ PROGRAM main
                 )
                 IF(errNum /= 0_INT32)THEN
                     WRITE(                                                      &
-                         fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',        &
+                         FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',        &
                         unit = ERROR_UNIT                                       &
                     ) "H5GCREATE_F() failed", errNum
                     FLUSH(unit = ERROR_UNIT)
@@ -848,7 +848,7 @@ PROGRAM main
                     ! Crash if too many steps have been made ...
                     IF(iStep >= stepMax)THEN
                         WRITE(                                                  &
-                             fmt = '("ERROR: ", a, ".")',                       &
+                             FMT = '("ERROR: ", a, ".")',                       &
                             unit = ERROR_UNIT                                   &
                         ) "exceeded stepMax"
                         FLUSH(unit = ERROR_UNIT)
@@ -859,14 +859,14 @@ PROGRAM main
                     IF(ixNew == ixScaled .AND. iyNew == iyScaled)THEN
                         ! Create HDF5 dataspace ...
                         CALL H5SCREATE_SIMPLE_F(                                &
-                                dims = (/ INT(iStep, kind = HSIZE_T) /),        &
+                                dims = [ INT(iStep, kind = HSIZE_T) ],          &
                               hdferr = errNum,                                  &
                                 rank = 1,                                       &
                             space_id = sUnit                                    &
                         )
                         IF(errNum /= 0_INT32)THEN
                             WRITE(                                              &
-                                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
+                                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
                                 unit = ERROR_UNIT                               &
                             ) "H5SCREATE_SIMPLE_F() failed", errNum
                             FLUSH(unit = ERROR_UNIT)
@@ -887,7 +887,7 @@ PROGRAM main
                         )
                         IF(errNum /= 0_INT32)THEN
                             WRITE(                                              &
-                                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
+                                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
                                 unit = ERROR_UNIT                               &
                             ) "H5DCREATE_F() failed", errNum
                             FLUSH(unit = ERROR_UNIT)
@@ -908,7 +908,7 @@ PROGRAM main
                         )
                         IF(errNum /= 0_INT32)THEN
                             WRITE(                                              &
-                                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
+                                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
                                 unit = ERROR_UNIT                               &
                             ) "H5DWRITE_F() failed", errNum
                             FLUSH(unit = ERROR_UNIT)
@@ -922,7 +922,7 @@ PROGRAM main
                         )
                         IF(errNum /= 0_INT32)THEN
                             WRITE(                                              &
-                                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
+                                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
                                 unit = ERROR_UNIT                               &
                             ) "H5DCLOSE_F() failed", errNum
                             FLUSH(unit = ERROR_UNIT)
@@ -943,7 +943,7 @@ PROGRAM main
                         )
                         IF(errNum /= 0_INT32)THEN
                             WRITE(                                              &
-                                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
+                                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
                                 unit = ERROR_UNIT                               &
                             ) "H5DCREATE_F() failed", errNum
                             FLUSH(unit = ERROR_UNIT)
@@ -964,7 +964,7 @@ PROGRAM main
                         )
                         IF(errNum /= 0_INT32)THEN
                             WRITE(                                              &
-                                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
+                                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
                                 unit = ERROR_UNIT                               &
                             ) "H5DWRITE_F() failed", errNum
                             FLUSH(unit = ERROR_UNIT)
@@ -978,7 +978,7 @@ PROGRAM main
                         )
                         IF(errNum /= 0_INT32)THEN
                             WRITE(                                              &
-                                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
+                                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
                                 unit = ERROR_UNIT                               &
                             ) "H5DCLOSE_F() failed", errNum
                             FLUSH(unit = ERROR_UNIT)
@@ -992,7 +992,7 @@ PROGRAM main
                         )
                         IF(errNum /= 0_INT32)THEN
                             WRITE(                                              &
-                                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
+                                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',&
                                 unit = ERROR_UNIT                               &
                             ) "H5SCLOSE_F() failed", errNum
                             FLUSH(unit = ERROR_UNIT)
@@ -1064,7 +1064,7 @@ PROGRAM main
 
                     ! Catch errors ...
                     WRITE(                                                      &
-                         fmt = '("ERROR: ", a, ".")',                           &
+                         FMT = '("ERROR: ", a, ".")',                           &
                         unit = ERROR_UNIT                                       &
                     ) "did not go N/S/E/W"
                     FLUSH(unit = ERROR_UNIT)
@@ -1080,7 +1080,7 @@ PROGRAM main
                 )
                 IF(errNum /= 0_INT32)THEN
                     WRITE(                                                      &
-                         fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',        &
+                         FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',        &
                         unit = ERROR_UNIT                                       &
                     ) "H5GCLOSE_F() failed", errNum
                     FLUSH(unit = ERROR_UNIT)
@@ -1091,7 +1091,7 @@ PROGRAM main
                 iRing = iRing + 1_INT64                                         ! [#]
                 IF(iRing >= ringMax)THEN
                     WRITE(                                                      &
-                         fmt = '("ERROR: ", a, ".")',                           &
+                         FMT = '("ERROR: ", a, ".")',                           &
                         unit = ERROR_UNIT                                       &
                     ) "exceeded ringMax"
                     FLUSH(unit = ERROR_UNIT)
@@ -1130,7 +1130,7 @@ PROGRAM main
         )
         IF(errNum /= 0_INT32)THEN
             WRITE(                                                              &
-                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
+                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
                 unit = ERROR_UNIT                                               &
             ) "H5SCREATE_F() failed", errNum
             FLUSH(unit = ERROR_UNIT)
@@ -1151,7 +1151,7 @@ PROGRAM main
         )
         IF(errNum /= 0_INT32)THEN
             WRITE(                                                              &
-                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
+                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
                 unit = ERROR_UNIT                                               &
             ) "H5ACREATE_F() failed", errNum
             FLUSH(unit = ERROR_UNIT)
@@ -1172,7 +1172,7 @@ PROGRAM main
         )
         IF(errNum /= 0_INT32)THEN
             WRITE(                                                              &
-                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
+                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
                 unit = ERROR_UNIT                                               &
             ) "H5AWRITE_F() failed", errNum
             FLUSH(unit = ERROR_UNIT)
@@ -1186,7 +1186,7 @@ PROGRAM main
         )
         IF(errNum /= 0_INT32)THEN
             WRITE(                                                              &
-                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
+                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
                 unit = ERROR_UNIT                                               &
             ) "H5ACLOSE_F() failed", errNum
             FLUSH(unit = ERROR_UNIT)
@@ -1200,7 +1200,7 @@ PROGRAM main
         )
         IF(errNum /= 0_INT32)THEN
             WRITE(                                                              &
-                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
+                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
                 unit = ERROR_UNIT                                               &
             ) "H5SCLOSE_F() failed", errNum
             FLUSH(unit = ERROR_UNIT)
@@ -1214,7 +1214,7 @@ PROGRAM main
         )
         IF(errNum /= 0_INT32)THEN
             WRITE(                                                              &
-                 fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
+                 FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                &
                 unit = ERROR_UNIT                                               &
             ) "H5FCLOSE_F() failed", errNum
             FLUSH(unit = ERROR_UNIT)
@@ -1240,7 +1240,7 @@ PROGRAM main
     )
     IF(errNum /= 0_INT32)THEN
         WRITE(                                                                  &
-             fmt = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                    &
+             FMT = '("ERROR: ", a, ". ERRNUM = ", i3, ".")',                    &
             unit = ERROR_UNIT                                                   &
         ) "H5CLOSE_F() failed", errNum
         FLUSH(unit = ERROR_UNIT)

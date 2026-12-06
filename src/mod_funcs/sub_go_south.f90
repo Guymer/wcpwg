@@ -1,13 +1,13 @@
 PURE SUBROUTINE sub_go_south(ixOld, iyOld, ixNew, iyNew)
-    USE ISO_FORTRAN_ENV
+    USE, INTRINSIC :: ISO_FORTRAN_ENV
 
     IMPLICIT NONE
 
     ! Declare inputs ...
-    INTEGER(kind = INT64), INTENT(in)                                           :: ixOld
-    INTEGER(kind = INT64), INTENT(in)                                           :: iyOld
-    INTEGER(kind = INT64), INTENT(out)                                          :: ixNew
-    INTEGER(kind = INT64), INTENT(out)                                          :: iyNew
+    INTEGER(kind = INT64), INTENT(IN)                                           :: ixOld
+    INTEGER(kind = INT64), INTENT(IN)                                           :: iyOld
+    INTEGER(kind = INT64), INTENT(OUT)                                          :: ixNew
+    INTEGER(kind = INT64), INTENT(OUT)                                          :: iyNew
 
     ! Move ...
     ixNew = ixOld

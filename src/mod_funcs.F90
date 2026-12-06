@@ -1,4 +1,18 @@
 MODULE mod_funcs
+    IMPLICIT NONE
+
+    PRIVATE
+
+    PUBLIC incrementMask,                                                       &
+        sub_go_east,                                                            &
+        sub_go_north,                                                           &
+        sub_go_south,                                                           &
+        sub_go_west,                                                            &
+        sub_going_east,                                                         &
+        sub_going_north,                                                        &
+        sub_going_south,                                                        &
+        sub_going_west
+
     CONTAINS
 
     ! Include subroutines ...
@@ -13,19 +27,19 @@ MODULE mod_funcs
 
     PURE SUBROUTINE incrementMask(nx, ny, elev, mask, ixlo, ixhi, iylo, iyhi)
         ! Import standard modules ...
-        USE ISO_FORTRAN_ENV
+        USE, INTRINSIC :: ISO_FORTRAN_ENV
 
         IMPLICIT NONE
 
         ! Declare inputs/outputs ...
-        INTEGER(kind = INT64), INTENT(in)                                       :: nx
-        INTEGER(kind = INT64), INTENT(in)                                       :: ny
-        INTEGER(kind = INT16), DIMENSION(nx, ny), INTENT(inout)                 :: elev
-        LOGICAL(kind = INT8), DIMENSION(nx, ny), INTENT(inout)                  :: mask
-        INTEGER(kind = INT64), INTENT(in)                                       :: ixlo
-        INTEGER(kind = INT64), INTENT(in)                                       :: ixhi
-        INTEGER(kind = INT64), INTENT(in)                                       :: iylo
-        INTEGER(kind = INT64), INTENT(in)                                       :: iyhi
+        INTEGER(kind = INT64), INTENT(IN)                                       :: nx
+        INTEGER(kind = INT64), INTENT(IN)                                       :: ny
+        INTEGER(kind = INT16), DIMENSION(nx, ny), INTENT(INOUT)                 :: elev
+        LOGICAL(kind = INT8), DIMENSION(nx, ny), INTENT(INOUT)                  :: mask
+        INTEGER(kind = INT64), INTENT(IN)                                       :: ixlo
+        INTEGER(kind = INT64), INTENT(IN)                                       :: ixhi
+        INTEGER(kind = INT64), INTENT(IN)                                       :: iylo
+        INTEGER(kind = INT64), INTENT(IN)                                       :: iyhi
 
         ! Declare variables ...
         INTEGER(kind = INT64)                                                   :: ix
